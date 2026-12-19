@@ -1,0 +1,18 @@
+[Unit]
+Description=Sleep Mood Lamp Alarm Clock
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# LED(rpi_ws281x)가 PWM·DMA를 직접 다뤄서 root로 실행해야 함. 웹 화면(:5000)도 root 권한으로 뜨니 같은 공유기 안에서만 쓸 것
+# grovepi 백엔드(기본, LED를 GrovePi+ D7에 꽂는 배선 판 B)는 root가 필요 없어 User=pi로도 가능 (I2C 권한: sudo usermod -aG i2c pi). 대안 ws281x(판 A)일 때만 root
+User=root
+# 경로는 프로그램 파일을 둔 위치로 바꿀 것 (아래는 사용자 pi의 ~/lamp 기준. root로 실행해도 그 폴더의 파일을 그대로 씀)
+WorkingDirectory=/home/pi/lamp
+ExecStart=/home/pi/lamp/venv/bin/python /home/pi/lamp/sleep_moodlamp.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
